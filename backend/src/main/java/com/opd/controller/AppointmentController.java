@@ -23,6 +23,9 @@ public class AppointmentController {
     @ResponseStatus(HttpStatus.CREATED)
     public Appointment book(@Valid @RequestBody AppointmentRequest req) { return appointments.book(req); }
 
+    @GetMapping
+    public List<Appointment> all() { return appointments.all(); }
+
     @GetMapping("/today")
     public List<Appointment> today() { return appointments.today(); }
 

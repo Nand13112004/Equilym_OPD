@@ -37,4 +37,8 @@ public class AppointmentService {
         return appointments.findByAppointmentTimeBetweenOrderByAppointmentTimeAsc(
                 today.atStartOfDay(), today.plusDays(1).atStartOfDay().minusNanos(1));
     }
+
+    public List<Appointment> all() {
+        return appointments.findAllByOrderByAppointmentTimeAsc();
+    }
 }

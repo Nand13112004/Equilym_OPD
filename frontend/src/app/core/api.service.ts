@@ -19,6 +19,7 @@ export class ApiService {
   bookAppointment(body: { patientId: number; doctorId: number; appointmentTime: string }): Observable<Appointment> {
     return this.http.post<Appointment>('/api/appointments', body);
   }
+  allAppointments(): Observable<Appointment[]> { return this.http.get<Appointment[]>('/api/appointments'); }
   todaysAppointments(): Observable<Appointment[]> { return this.http.get<Appointment[]>('/api/appointments/today'); }
 
   getConsultation(appointmentId: number): Observable<Consultation | null> {
